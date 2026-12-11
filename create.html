@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentSync | Account Creation</title>
+    <link rel="stylesheet" href="SS-CSS.css">
+</head>
+<body>
+    <div class="container-welcome">
+    <h1> Welcome to StudentSync!</h1>
+    <h2>Study and Organize</h2>
+    <p>Let's get to know more about you!</p>
+    <div id="creationForm" class="container-welcome">
+    <form onsubmit="signup(event)" action="home.html">
+       
+                    <p>About You</p>
+                    <input type="text"
+                    placeholder="Full Name" required id="fullname" minlength="4" maxlength="50">
+                    <input type="text"
+                    placeholder="Username" required id="username" minlength="4" maxlength="20">
+    </div>
+                    <label>Student Type</label>
+        <select id="studentType" required>
+            <option value="">Select Student Type</option>
+            <option value="shs">Senior High School</option>
+            <option value="college">College</option>
+        </select>
+          <div id="shsFields" class="hidden">
+
+            <label>Grade Level</label>
+            <select required>
+                <option>Grade 11</option>
+                <option>Grade 12</option>
+            </select>
+
+            <label>Strand</label>
+            <select required>
+                <option>STEM</option>
+                <option>ABM</option>
+                <option>HUMSS</option>
+                <option>GAS</option>
+                <option>TVL</option>
+            </select>
+    </div>
+    <div id="collegeFields" class="hidden">
+
+            <label>Year Level</label>
+            <select required>
+                <option>First Year</option>
+                <option>Second Year</option>
+                <option>Third Year</option>
+                <option>Fourth Year</option>
+            </select>
+
+            <label>Course</label>
+            <select required>
+                <option>BS Information Systems</option>
+                <option>BS Information Technology</option>
+                <option>BS Computer Science</option>
+                <option>BSA</option>
+                <option>BSHM</option>
+            </select>
+
+        </div>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+    <footer>
+
+        <h3>StudentSync</h3>
+
+        <p>Helping students stay productive every day.</p>
+
+        <small>© 2026 StudySync. All Rights Reserved.</small>
+
+    </footer>
+</div>
+
+<script src="SS-js.js"></script>
+
+
+   
+
+
+</body>
+</html>

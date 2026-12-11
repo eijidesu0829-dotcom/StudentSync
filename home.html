@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentSync | Dashboard</title>
+    <link rel="stylesheet" href="SS-CSS1.css">
+</head>
+<body>
+     <header>
+        <div class="Welcomepage">
+            <nav class="navbar">
+                <h2>StudentSync</h2>
+            </nav>
+        </div>
+    </header>
+    
+<div id="sidebar" class="sidebar">
+    <h2>Menu</h2>
+    <nav>
+    <a href="#welcomePage" class="btn">🏠 Dashboard <strong>|</strong></a>
+    <a href="tasks.html" class="btn">✅ Tasks</a>
+    <a href="goalTrack.html" class="btn">🎯 Goals</a>
+    <a href="#expense-card" class="btn">💸 Expenses</a>
+    <a href="#" class="btn">⚙ Settings</a> 
+    <a href="index.html" class="btn">🚪 Log out</a>  
+    </nav>
+
+    <style>
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:230px;
+    height:100vh;
+    background:#4F46E5;
+    color:white;
+    padding:20px;
+    transition:.3s;
+}
+
+.sidebar.hide{
+    transform:translateX(-100%);
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px 0;
+}
+
+
+#menuBtn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    font-size:22px;
+    cursor:pointer;
+    border:none;
+    background:white;
+    padding:10px 15px;
+    border-radius:8px;
+}
+
+.main{
+    margin-left:250px;
+    padding:20px;
+    transition:.3s;
+}
+
+.main.full{
+    margin-left:0;
+}
+    </style>
+</div>
+    <div class="main">
+
+    <div class="greeting">
+
+        <h1 id="greeting">Welcome back!</h1>
+
+        <p>"Consistency beats motivation."</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Tasks 📅</h3>
+            <h4>Pending Tasks 📌</h4> <h4 id="pendingTasks">0</h4>
+            <h4>Completed Tasks ✅</h4> <h4 id="completedTasks">0</h4>
+            <script>
+                let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+                const pending = tasks.filter(task => task.status === "Pending").length;
+                const completed = tasks.filter(task => task.status === "Completed").length;
+
+document.getElementById("pendingTasks").textContent = pending;
+document.getElementById("completedTasks").textContent = completed;
+
+                </script>
+        </div>
+
+        <div class="card">
+            <h3>Goals 🎯</h3>
+            <h4>Ongoing Goals 📌</h4> <h4 id="pendingTasks">0</h4>
+            <h4>Completed Goals ✅</h4> <h4 id="completedTasks">0</h4>
+            <script>
+                let goals = JSON.parse(localStorage.getItem("goals")) || [];
+                const pendingGoals = goals.filter(goal => goal.status === "Pending").length;
+                const completedGoals = goals.filter(goal => goal.status === "Completed").length;
+
+document.getElementById("pendingGoals").textContent = pending;
+document.getElementById("completedGoals").textContent = completed;
+
+                </script>
+        </div>
+        <div class="expense-card">
+
+    <h2>Expense Tracker 💰</h2>
+ <div class="expense-card">
+
+    <h1>₱<span id="balance">0</span></h1>
+
+    <input
+        type="number"
+        id="amount"
+        placeholder="Enter Amount"
+    >
+
+    <button id="addMoney">➕ Add</button>
+
+    <button id="subtractMoney">➖ Expense</button>
+    <script>
+        let balance = Number(localStorage.getItem("balance")) || 0;
+
+const balanceText = document.getElementById("balance");
+const amount = document.getElementById("amount");
+
+function updateBalance(){
+
+    balanceText.textContent = balance;
+
+    localStorage.setItem("balance", balance);
+
+}
+
+document.getElementById("addMoney").onclick = () => {
+
+    balance += Number(amount.value);
+
+    amount.value = "";
+
+    updateBalance();
+
+};
+
+document.getElementById("subtractMoney").onclick = () => {
+
+    balance -= Number(amount.value);
+
+    amount.value = "";
+
+    updateBalance();
+
+};
+
+updateBalance();
+    </script>
+
+</div>
+    </div>
+
+
+</div>
+
+<script src="SS-js.js"></script>
+<footer>
+
+        <h3>StudentSync</h3>
+
+        <p>Helping students stay productive every day.</p>
+
+        <small>© 2026 StudySync. All Rights Reserved.</small>
+
+    </footer>
+    </div>
+
+</body>
+</html>
